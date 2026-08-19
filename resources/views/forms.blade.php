@@ -126,7 +126,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group">
                         <label class="form-label">Date & Time Picker</label>
                         <div class="dtp" id="dtp">
                             <button type="button" class="dtp-trigger" id="dtp-trigger" aria-haspopup="dialog" aria-expanded="false">
@@ -234,7 +234,7 @@
                         </select>
                     </div>
 
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group">
                         <label class="form-label">Dropdown Multi-Select</label>
                         <div class="dms" id="dms">
                             <button type="button" class="dms-trigger" id="dms-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -254,7 +254,7 @@
                         <p class="form-hint">Select one or more tags. Selected tags appear as chips below.</p>
                     </div>
 
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group">
                         <label class="form-label">Searchable Select</label>
                         <div class="ss" id="ss">
                             <button type="button" class="ss-trigger" id="ss-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -515,7 +515,7 @@
                     <h2 class="dga-text-lg dga-w-semibold" style="color: var(--text-typography);">Users</h2>
                     <p class="dga-text-sm" style="color: var(--gray-500); margin-top: 2px;">Manage your team members and their access.</p>
                 </div>
-                <button class="btn-primary btn-sm">Add User</button>
+                <button class="btn-primary">Add User</button>
             </div>
 
             <!-- Toolbar -->
@@ -754,7 +754,7 @@
                             <input type="date">
                         </div>
 
-                        <div class="form-group" style="grid-column: span 2;">
+                        <div class="form-group">
                             <label class="form-label">Bio</label>
                             <textarea rows="3" placeholder="Tell us about yourself..."></textarea>
                         </div>

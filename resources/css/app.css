@@ -178,8 +178,14 @@ textarea::placeholder {
 input[type="checkbox"],
 input[type="radio"] {
     accent-color: var(--primary-600);
-    width: auto;
-    height: auto;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    border: 1px solid var(--gray-500);
+    border-radius: 4px;
 }
 
 input[type="color"] {
@@ -524,7 +530,7 @@ input[type="range"] {
     vertical-align: middle;
 }
 
-.dga-table tbody tr:hover { background-color: var(--gray-25); }
+.dga-table tbody tr:hover { background-color: var(--gray-100); }
 
 /* ----------------------------------------
    Toggle Switch
@@ -686,7 +692,7 @@ input[type="range"] {
 .ss-panel,
 .dms-menu,
 .dtp-panel {
-    position: absolute;
+    position: relative;
     top: calc(100% + 4px);
     left: 0;
     right: 0;
@@ -696,6 +702,7 @@ input[type="range"] {
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
     overflow: hidden;
+    margin-top: 3px;;
 }
 
 .ss-search {
