@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ config('app.name', 'Laravel') }} - @yield('title', 'Dashboard')</title>
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @livewireStyles
+    </head>
+    <body style="background-color: var(--gray-50); color: var(--text-default); min-height: 100vh;">
+
+        <header class="dga-navbar">
+            <div style="display: flex; align-items: center; gap: 24px; min-width: 0;">
+                <nav class="dga-navbar-nav">
+                    <a href="{{ route('dashboard') }}" class="dga-nav-link @yield('nav-dashboard')">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12 11.204 3.045a1.126 1.126 0 0 1 1.592 0L21.75 12m-9.75-5.25v6m-5.25 0h10.5M6.75 15.75h10.5" /></svg>
+                        Dashboard
+                    </a>
+                    <a href="{{ route('users.index') }}" class="dga-nav-link @yield('nav-users')">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg>
+                        Users
+                    </a>
+                    <a href="{{ route('roles.index') }}" class="dga-nav-link @yield('nav-roles')">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>
+                        Roles
+                    </a>
+                </nav>
+            </div>
+
+            <div class="dga-navbar-right">
+                <div class="dga-nav-dropdown" id="user-menu">
+                    <button type="button" class="dga-avatar-btn" aria-haspopup="menu" aria-expanded="false">
+                        <span class="avatar avatar-md" style="background-color: var(--primary-600);">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                        </span>
+                        <span class="dga-avatar-name">{{ auth()->user()->name }}</span>
+                        <svg class="dga-chevron" style="width: 14px; height: 14px; color: var(--gray-400);" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="dga-dropdown-menu" id="user-menu-menu" style="left: auto; right: 0;" hidden>
+                        <div style="padding: 8px 12px; border-bottom: 1px solid var(--gray-100); margin-bottom: 4px;">
+                            <div class="dga-text-sm dga-w-semibold" style="color: var(--gray-900);">{{ auth()->user()->name }}</div>
+                            <div class="dga-text-xs" style="color: var(--gray-500);">{{ auth()->user()->email }}</div>
+                        </div>
+                        <a href="{{ route('dashboard') }}" class="dga-dropdown-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                            Profile
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="dga-dropdown-item danger">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" /></svg>
+                                Log out
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main style="max-width: 1200px; margin: 0 auto; padding: 24px;">
+            @yield('content')
+        </main>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                function setupDropdown(wrapperId, menuId) {
+                    var wrapper = document.getElementById(wrapperId);
+                    var menu = document.getElementById(menuId);
+                    if (!wrapper || !menu) return;
+                    var trigger = wrapper.querySelector('button');
+
+                    function close() {
+                        wrapper.classList.remove('open');
+                        menu.hidden = true;
+                        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                    }
+
+                    if (trigger) {
+                        trigger.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            var open = wrapper.classList.toggle('open');
+                            menu.hidden = !open;
+                            trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                        });
+                    }
+
+                    document.addEventListener('click', function (e) {
+                        if (!wrapper.contains(e.target)) close();
+                    });
+
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'Escape') close();
+                    });
+                }
+
+                setupDropdown('user-menu', 'user-menu-menu');
+            });
+        </script>
+        @livewireScripts
+    </body>
+</html>
