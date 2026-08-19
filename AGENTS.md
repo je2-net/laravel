@@ -186,6 +186,116 @@ public static function configure(Schema $schema): Schema
 
 ---
 
+## Standard Form & CRUD Design System (/forms)
+
+**Reference implementation**: `resources/views/forms.blade.php` (route `GET /forms`). All styling lives in `resources/css/app.css` (single Tailwind v4 entry). Use these standard classes for **every** form, CRUD table, or component page so the whole app stays consistent.
+
+### Design Tokens (CSS Variables in `:root`)
+
+Full 25→950 palettes are defined: `--gray-*`, `--primary-*` (green, `#1b8354` brand), `--success-*`, `--warning-*`, `--danger-*`, `--info-*`, `--gold-*`, `--lavender-*`. Plus semantic tokens:
+- `--text-default: #161616`, `--text-typography: #131826`
+- `--theme-black: var(--gray-950)`
+- `--text-link-primary: var(--primary-600)`
+
+**Never hardcode hex colors** in views. Always reference the CSS variable via inline `style="color: var(--gray-500)"` or a component class.
+
+### Typography
+- `.dga-text-xl` (20px), `.dga-text-lg` (18px), `.dga-text-md` (16px), `.dga-text-sm` (14px), `.dga-text-xs`/`.dga-text-2xs` (12px)
+- `.dga-w-regular` (400), `.dga-w-medium` (500), `.dga-w-semibold` (600), `.dga-w-bold` (700)
+- Use on headings: `class="dga-text-lg dga-w-semibold"`
+
+### Cards
+```html
+<div class="dga-card">
+    <div class="dga-card-header">
+        <h2 class="dga-text-lg dga-w-semibold">Section Title</h2>
+        <button class="btn-primary">Add User</button>
+    </div>
+    <div class="dga-card-body">...</div>
+    <div class="dga-card-footer">...</div>
+</div>
+```
+- `.dga-divider` = horizontal rule between sections.
+
+### Form Layout
+- Wrap each field: `<div class="form-group">` with `<label class="form-label">`
+- Help text: `<p class="form-hint">`; error text: `<p class="form-error">`
+- Use CSS grid for columns: `style="display:grid; grid-template-columns:1fr 1fr; gap:16px"` (span columns with `grid-column: span 2`)
+
+### Inputs (styled globally via element selectors)
+```css
+input[type="text|email|tel|number|date|datetime-local|time|url|search|password"],
+select, textarea { /* 40px height, 1px gray-400 border, gray-500 text, radius 4px */ }
+```
+- Focus: `border-color: var(--primary-600)` + soft green ring
+- Disabled: gray-100 bg, gray-400 text, not-allowed cursor
+- Checkbox/radio: **20×20px**, `accent-color: var(--primary-600)`
+- Range slider: `accent-color: var(--primary-600)`
+- **Selects** automatically render a chevron (appearance:none + SVG background)
+
+### Buttons
+| Class | Purpose |
+|-------|---------|
+| `btn-default` | Neutral white/gray (secondary actions) |
+| `btn-primary` | Brand green (`--primary-600`) — main action |
+| `btn-secondary` | Outline gray |
+| `btn-danger` | Red destructive |
+| `btn-success` | Green positive |
+| `btn-warning` | Amber |
+| `btn-sm` / `btn-lg` | Size modifiers (default = no modifier) |
+
+```html
+<button class="btn-primary">Save</button>
+<button class="btn-secondary">Cancel</button>
+<button class="btn-primary btn-sm">Small</button>
+```
+
+### Badges & Alerts
+- `.badge .badge-primary|success|warning|danger|info` — pill status labels (e.g. Active/Admin)
+- `.dga-alert .dga-alert-success|danger|warning|info` — colored alert boxes
+
+### Avatars & Tabs
+- `.avatar .avatar-sm|md|lg` (28/36/48px circles) — set color via inline `style="background-color: var(--primary-600)"`
+- `.dga-tabs` container with `.dga-tab` children; active tab uses `.dga-tab.active` (green underline)
+
+### Tables (CRUD data grid)
+```html
+<table class="dga-table" id="users-table">
+  <thead><tr><th>Name</th>...</tr></thead>
+  <tbody><tr>...</tr></tbody>
+</table>
+```
+- Row hover: `background-color: var(--gray-100)`
+- Status column uses `.badge`; row actions use `.icon-btn` (and `.icon-btn-danger` for delete)
+- Toolbar pattern: search input + role/status selects + Apply/Reset buttons in a `.dga-card` body with `grid-template-columns:1fr 1fr 1fr auto`
+- Bulk actions bar shown/hidden via JS (`display:flex` vs `none`)
+- Footer: `.dga-card-footer` with results count + pagination `.btn-secondary btn-sm` buttons
+
+### Toggle Switches
+```html
+<span class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></span>
+```
+
+### File Upload
+- `.dga-upload` (dashed dropzone) + `.dga-upload-hint`; hide the raw `<input type="file" hidden>`
+
+### Custom Select Components (JS-driven, in forms.blade.php)
+These are plain-HTML + vanilla-JS dropdowns (no Livewire). Each wrapper sets `position: relative`:
+- **Searchable Select** `.ss` — `.ss-trigger`, `.ss-panel`, `.ss-search`, `.ss-options`, `.ss-option` (`.active`), `.ss-empty`
+- **Multi-Select** `.dms` — `.dms-trigger`, `.dms-menu`, `.dms-option`, `.dms-chips`, `.dms-chip` (with × remove button)
+- **Date/Time Picker** `.dtp` — `.dtp-trigger`, `.dtp-panel`, `.dtp-calendar`, `.dtp-days`, `.dtp-day`, `.dtp-time`, `.dtp-time-option`, `.dtp-ampm-btn`, `.dtp-footer`
+- Toggle open state adds `.open` to wrapper; value set adds `.has-value` to the `.ss-value`/`.dms-value`/`.dtp-value`
+
+### After CSS Changes
+Always rebuild (app is served via Docker `php8.4` container):
+```bash
+docker exec -w /var/www/html/laravel php8.4 npm run build
+docker exec -w /var/www/html/laravel php8.4 php artisan view:clear
+```
+Then hard-refresh the browser (Ctrl+Shift+R).
+
+---
+
 ## Testing Conventions
 
 ### Pest (Laravel Testing)

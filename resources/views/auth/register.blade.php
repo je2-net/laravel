@@ -6,13 +6,15 @@
         <title>{{ config('app.name', 'Laravel') }} - Register</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex items-center justify-center min-h-screen">
-        <div class="w-full max-w-md p-8">
-            <h1 class="text-2xl font-semibold text-center mb-6">Register</h1>
+    <body style="background-color: var(--gray-50); color: var(--text-default);" class="flex items-center justify-center min-h-screen">
+
+        <div class="dga-card" style="width: 100%; max-width: 420px; margin: 24px; padding: 32px;">
+
+            <h1 class="dga-text-xl dga-w-semibold" style="text-align: center; margin-bottom: 24px; color: var(--text-typography);">Register</h1>
 
             @if ($errors->any())
-                <div class="mb-4 p-3 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700 rounded text-sm text-red-700 dark:text-red-400">
-                    <ul class="list-disc list-inside">
+                <div class="dga-alert dga-alert-danger" style="margin-bottom: 16px;">
+                    <ul style="list-style: none; margin: 0; padding: 0;">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -23,64 +25,34 @@
             <form method="POST" action="{{ route('register') }}">
                 @csrf
 
-                <div class="mb-4">
-                    <label for="name" class="block text-sm font-medium mb-1">Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value="{{ old('name') }}"
-                        required
-                        autofocus
-                        class="w-full px-3 py-2 border border-[#e3e3e0] dark:border-[#3E3E3A] rounded-sm bg-white dark:bg-[#161615] text-[#1b1b18] dark:text-[#EDEDEC] focus:outline-none focus:border-[#f53003]"
-                    >
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" required autofocus>
                 </div>
 
-                <div class="mb-4">
-                    <label for="email" class="block text-sm font-medium mb-1">Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        required
-                        class="w-full px-3 py-2 border border-[#e3e3e0] dark:border-[#3E3E3A] rounded-sm bg-white dark:bg-[#161615] text-[#1b1b18] dark:text-[#EDEDEC] focus:outline-none focus:border-[#f53003]"
-                    >
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required>
                 </div>
 
-                <div class="mb-4">
-                    <label for="password" class="block text-sm font-medium mb-1">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        required
-                        class="w-full px-3 py-2 border border-[#e3e3e0] dark:border-[#3E3E3A] rounded-sm bg-white dark:bg-[#161615] text-[#1b1b18] dark:text-[#EDEDEC] focus:outline-none focus:border-[#f53003]"
-                    >
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" required>
                 </div>
 
-                <div class="mb-6">
-                    <label for="password_confirmation" class="block text-sm font-medium mb-1">Confirm Password</label>
-                    <input
-                        type="password"
-                        id="password_confirmation"
-                        name="password_confirmation"
-                        required
-                        class="w-full px-3 py-2 border border-[#e3e3e0] dark:border-[#3E3E3A] rounded-sm bg-white dark:bg-[#161615] text-[#1b1b18] dark:text-[#EDEDEC] focus:outline-none focus:border-[#f53003]"
-                    >
+                <div class="form-group">
+                    <label for="password_confirmation" class="form-label">Confirm Password</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation" required>
                 </div>
 
-                <button
-                    type="submit"
-                    class="w-full px-5 py-2 bg-[#1b1b18] dark:bg-[#EDEDEC] dark:text-[#1C1C1A] text-white rounded-sm text-sm leading-normal hover:bg-black dark:hover:bg-white"
-                >
+                <button type="submit" class="btn-primary" style="width: 100%;">
                     Register
                 </button>
 
                 @if (Route::has('login'))
-                    <p class="mt-4 text-center text-sm text-[#706f6c] dark:text-[#A1A09A]">
+                    <p class="dga-text-sm" style="margin-top: 20px; text-align: center; color: var(--gray-500);">
                         Already have an account?
-                        <a href="{{ route('login') }}" class="text-[#f53003] dark:text-[#FF4433] hover:underline">Login</a>
+                        <a href="{{ route('login') }}" style="color: var(--text-link-primary); text-decoration: none;">Login</a>
                     </p>
                 @endif
             </form>
