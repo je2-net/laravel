@@ -1014,13 +1014,13 @@ input[type="range"] {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 50px;
+    height: 38px;
     padding: 0 12px;
     font-size: 0.875rem;
     line-height: 1.25rem;
     font-weight: 500;
     color: var(--gray-800);
-    border-radius: 0;
+    border-radius: 6px;
     text-decoration: none;
     cursor: pointer;
     background: none;
@@ -1091,6 +1091,59 @@ input[type="range"] {
 
 .dga-dropdown-item.danger { color: var(--danger-600); }
 .dga-dropdown-item.danger:hover { background-color: var(--danger-50); color: var(--danger-700); }
+
+.dga-mega-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 720px;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 16px;
+    background-color: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(16, 24, 40, 0.14);
+}
+
+.dga-mega-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dga-mega-title {
+    padding: 4px 10px;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+}
+
+.dga-mega-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--gray-700);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dga-mega-link:hover { background-color: var(--gray-200); color: var(--gray-800); }
+
+.dga-mega-link svg { width: 16px; height: 16px; color: var(--gray-400); flex-shrink: 0; }
+
+.dga-mega-link:hover svg { color: var(--primary-600); }
+
 
 .dga-navbar-right {
     display: flex;
