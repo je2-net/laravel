@@ -1064,6 +1064,8 @@ input[type="range"] {
     box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
 }
 
+.dga-dropdown-menu .dga-dropdown-item + .dga-dropdown-item { margin-top: 3px; }
+
 .dga-dropdown-item {
     display: flex;
     align-items: center;
@@ -1082,7 +1084,7 @@ input[type="range"] {
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.dga-dropdown-item:hover,
+.dga-dropdown-item:hover { background-color: var(--gray-200); color: var(--gray-800); }
 .dga-dropdown-item.active { background-color: var(--primary-600); color: #fff; }
 
 .dga-dropdown-item svg { width: 16px; height: 16px; color: var(--gray-400); flex-shrink: 0; }
