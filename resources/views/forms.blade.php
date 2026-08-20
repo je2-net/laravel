@@ -522,12 +522,10 @@
             <div style="padding: 16px 20px; border-bottom: 1px solid var(--gray-100);">
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; align-items: end;">
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label class="form-label">Search</label>
                         <input id="users-search" type="search" placeholder="Search by name or email...">
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label class="form-label">Role</label>
-                        <select id="users-role">
+                        <select id="users-role" class="filter-select">
                             <option value="" selected>All roles</option>
                             <option>Admin</option>
                             <option>Editor</option>
@@ -535,8 +533,7 @@
                         </select>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label class="form-label">Status</label>
-                        <select id="users-status">
+                        <select id="users-status" class="filter-select">
                             <option value="" selected>All statuses</option>
                             <option>Active</option>
                             <option>Pending</option>

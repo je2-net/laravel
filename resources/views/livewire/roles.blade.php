@@ -25,7 +25,6 @@
         <div style="padding: 16px 20px; border-bottom: 1px solid var(--gray-100);">
             <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end;">
                 <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">Search</label>
                     <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search by role name...">
                 </div>
                 <div style="display: flex; gap: 8px; margin-bottom: 0;">
