@@ -7,7 +7,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
-    <body style="background-color: var(--gray-50); color: var(--text-default); min-height: 100vh;">
+    <body style="background-color: var(--gray-100); color: var(--text-default); min-height: 100vh;">
 
         <header class="dga-navbar">
             <div style="display: flex; align-items: center; gap: 24px; min-width: 0;">

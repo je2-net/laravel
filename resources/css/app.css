@@ -162,6 +162,138 @@ select.filter-select {
     border-radius: 6px;
 }
 
+/* Advanced search (single input + filter chips inside) */
+.dga-advanced-search {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+}
+
+.dga-search-trigger {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 12px;
+    background-color: #fff;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    cursor: text;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dga-advanced-search.open .dga-search-trigger,
+.dga-search-trigger:focus-within {
+    border-color: var(--primary-600);
+    box-shadow: 0 0 0 3px rgba(27, 131, 84, 0.12);
+}
+
+.dga-search-trigger > svg:first-child {
+    width: 16px;
+    height: 16px;
+    color: var(--gray-400);
+    flex-shrink: 0;
+}
+
+.dga-filter-chips {
+    display: contents;
+}
+
+.dga-search-trigger input {
+    flex: 1;
+    min-width: 120px;
+    height: 26px;
+    padding: 0;
+    border: none !important;
+    background: none;
+    font-size: 0.875rem !important;
+    color: var(--gray-700);
+    box-shadow: none !important;
+    outline: none;
+}
+
+.dga-search-trigger input:focus { box-shadow: none !important; border-color: transparent !important; }
+.dga-search-trigger input::placeholder { color: var(--gray-400); }
+
+.dga-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    background-color: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    border-left: 3px solid var(--gray-400);
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.dga-filter-chip[data-category="name"]    { border-left-color: var(--info-500, #3b82f6); }
+.dga-filter-chip[data-category="email"]   { border-left-color: var(--info-500, #3b82f6); }
+.dga-filter-chip[data-category="role"]    { border-left-color: var(--warning-500, #f59e0b); }
+.dga-filter-chip[data-category="status"]  { border-left-color: var(--success-500, #22c55e); }
+
+.dga-filter-chip-label { color: var(--gray-500); }
+
+.dga-filter-chip button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    margin-left: 1px;
+    border: none;
+    background: none;
+    color: var(--gray-400);
+    font-size: 0.75rem;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color 0.1s ease, background-color 0.1s ease;
+}
+
+.dga-filter-chip button:hover { color: var(--gray-700); background-color: var(--gray-200); }
+
+.dga-search-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    box-shadow: 0 16px 40px rgba(16, 24, 40, 0.14);
+}
+
+.dga-search-panel-header {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--text-typography);
+}
+
+.dga-search-panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.dga-search-panel-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--gray-100);
+    background-color: var(--gray-25);
+    border-radius: 0 0 8px 8px;
+}
+
 input:focus,
 select:focus,
 textarea:focus {
@@ -529,6 +661,29 @@ input[type="range"] {
     background-color: var(--gray-25);
     border-bottom: 1px solid var(--gray-200);
 }
+
+.dga-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease;
+}
+
+.dga-table th.sortable:hover { color: var(--gray-800); }
+
+.dga-table th.sortable .sort-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    margin-left: 2px;
+    color: var(--gray-300);
+    transition: color 0.15s ease;
+}
+
+.dga-table th.sortable:hover .sort-icon { color: var(--gray-500); }
+
+.dga-table th.sortable.sort-asc .sort-icon,
+.dga-table th.sortable.sort-desc .sort-icon { color: var(--primary-600); }
 
 .dga-table td {
     padding: 12px 20px;

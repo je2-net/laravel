@@ -6,7 +6,7 @@
     <title>{{ config('app.name', 'Laravel') }} - Forms</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body style="background-color: var(--gray-25); color: var(--text-default);">
+<body style="background-color: var(--gray-100); color: var(--text-default);">
 
     <!-- Top bar -->
     <div style="background-color: #fff; border-bottom: 1px solid var(--gray-200); padding: 16px 24px;">
@@ -510,41 +510,52 @@
 
         <!-- Users Table -->
         <div class="dga-card" style="margin-bottom: 24px;">
-            <div class="dga-card-header">
-                <div>
+            <div class="dga-card-header" style="flex-wrap: wrap; gap: 12px;">
+                <div style="flex: 1; min-width: 200px;">
                     <h2 class="dga-text-lg dga-w-semibold" style="color: var(--text-typography);">Users</h2>
                     <p class="dga-text-sm" style="color: var(--gray-500); margin-top: 2px;">Manage your team members and their access.</p>
                 </div>
-                <button class="btn-primary">Add User</button>
-            </div>
-
-            <!-- Toolbar -->
-            <div style="padding: 16px 20px; border-bottom: 1px solid var(--gray-100);">
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; align-items: end;">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <input id="users-search" type="search" placeholder="Search by name or email...">
+                <div class="dga-advanced-search" id="users-filter" style="flex: 1; min-width: 300px; max-width: 600px;">
+                    <div class="dga-search-trigger">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                        <div class="dga-filter-chips" id="active-filter-chips"></div>
+                        <input id="users-search" type="text" placeholder="Search or type filter..." autocomplete="off">
                     </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <select id="users-role" class="filter-select">
-                            <option value="" selected>All roles</option>
-                            <option>Admin</option>
-                            <option>Editor</option>
-                            <option>Viewer</option>
-                        </select>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <select id="users-status" class="filter-select">
-                            <option value="" selected>All statuses</option>
-                            <option>Active</option>
-                            <option>Pending</option>
-                            <option>Suspended</option>
-                        </select>
-                    </div>
-                    <div style="display: flex; gap: 8px; margin-bottom: 0;">
-                        <button type="button" class="btn-secondary" id="reset-filters">Reset</button>
-                        <button type="button" class="btn-primary" id="apply-filters">Apply</button>
+                    <div class="dga-search-panel" id="users-filter-panel" hidden>
+                        <div class="dga-search-panel-header">
+                            <span class="dga-text-sm dga-w-semibold">Filters</span>
+                        </div>
+                        <div class="dga-search-panel-body">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <input id="users-name" type="text" placeholder="Search by name...">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <input id="users-email" type="text" placeholder="Search by email...">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <select id="users-role" class="filter-select">
+                                    <option value="" selected>Role</option>
+                                    <option>Admin</option>
+                                    <option>Editor</option>
+                                    <option>Viewer</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <select id="users-status" class="filter-select">
+                                    <option value="" selected>Status</option>
+                                    <option>Active</option>
+                                    <option>Pending</option>
+                                    <option>Suspended</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="dga-search-panel-footer">
+                            <button type="button" class="btn-secondary btn-sm" id="reset-filters">Reset all</button>
+                            <button type="button" class="btn-primary btn-sm" id="apply-filters">Apply</button>
+                        </div>
                     </div>
                 </div>
+                <button class="btn-primary">Add User</button>
             </div>
 
             <!-- Bulk Actions Bar (shown when rows are selected) -->
@@ -562,9 +573,9 @@
                     <thead>
                         <tr>
                             <th style="width: 32px;"><input type="checkbox" id="select-all" aria-label="Select all"></th>
-                            <th>User</th>
-                            <th>Email</th>
-                            <th>Role</th>
+                            <th data-sort="name" class="sortable">User <svg class="sort-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" /></svg></th>
+                            <th data-sort="email" class="sortable">Email <svg class="sort-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" /></svg></th>
+                            <th data-sort="role" class="sortable">Role <svg class="sort-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" /></svg></th>
                             <th>Status</th>
                             <th>Last Active</th>
                             <th style="text-align: right;">Actions</th>
@@ -818,8 +829,131 @@
                 cb.addEventListener('change', updateSelection);
             });
 
+            // Table sorting
+            var sortState = { key: null, dir: 'asc' };
+
+            function getCellValue(tr, index) {
+                var td = tr.children[index];
+                if (!td) return '';
+                // For the User column (index 1), get the name text
+                if (index === 1) {
+                    var nameEl = td.querySelector('.dga-w-medium');
+                    return nameEl ? nameEl.textContent.trim().toLowerCase() : '';
+                }
+                // For badge columns, get the badge text
+                var badge = td.querySelector('.badge');
+                if (badge) return badge.textContent.trim().toLowerCase();
+                return td.textContent.trim().toLowerCase();
+            }
+
+            function sortTable(colIndex, sortKey) {
+                var tbody = table.querySelector('tbody');
+                var rows = Array.from(tbody.querySelectorAll('tr'));
+                var th = table.querySelector('th[data-sort="' + sortKey + '"]');
+
+                // Toggle direction
+                if (sortState.key === sortKey) {
+                    sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    sortState.key = sortKey;
+                    sortState.dir = 'asc';
+                }
+
+                // Update header classes
+                table.querySelectorAll('th.sortable').forEach(function (h) {
+                    h.classList.remove('sort-asc', 'sort-desc');
+                });
+                th.classList.add(sortState.dir === 'asc' ? 'sort-asc' : 'sort-desc');
+
+                rows.sort(function (a, b) {
+                    var aVal = getCellValue(a, colIndex);
+                    var bVal = getCellValue(b, colIndex);
+                    var cmp = aVal.localeCompare(bVal);
+                    return sortState.dir === 'asc' ? cmp : -cmp;
+                });
+
+                rows.forEach(function (tr) { tbody.appendChild(tr); });
+            }
+
+            table.querySelectorAll('th.sortable').forEach(function (th) {
+                th.addEventListener('click', function () {
+                    var sortKey = th.getAttribute('data-sort');
+                    var colIndex = Array.from(th.parentNode.children).indexOf(th);
+                    sortTable(colIndex, sortKey);
+                });
+            });
+
+            // Advanced Search dropdown
+            var filterWrap = document.getElementById('users-filter');
+            var filterPanel = document.getElementById('users-filter-panel');
+            var filterInput = document.getElementById('users-search');
+
+            function openAdvancedSearch() {
+                filterWrap.classList.add('open');
+                filterPanel.hidden = false;
+            }
+
+            function closeAdvancedSearch() {
+                filterWrap.classList.remove('open');
+                filterPanel.hidden = true;
+            }
+
+            filterInput.addEventListener('focus', function () {
+                openAdvancedSearch();
+            });
+
+            filterInput.addEventListener('input', function (e) {
+                document.getElementById('users-name').value = e.target.value;
+            });
+
+            filterInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('apply-filters').click();
+                    filterInput.blur();
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!filterWrap.contains(e.target)) closeAdvancedSearch();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeAdvancedSearch();
+            });
+
+            function renderFilterChips() {
+                var chipsWrap = document.getElementById('active-filter-chips');
+                chipsWrap.innerHTML = '';
+                var defs = [
+                    { id: 'users-name', label: 'Name', category: 'name' },
+                    { id: 'users-email', label: 'Email', category: 'email' },
+                    { id: 'users-role', label: 'Role', category: 'role' },
+                    { id: 'users-status', label: 'Status', category: 'status' }
+                ];
+                defs.forEach(function (def) {
+                    var el = document.getElementById(def.id);
+                    var val = el.value.trim();
+                    if (val === '') return;
+                    var chip = document.createElement('span');
+                    chip.className = 'dga-filter-chip';
+                    chip.setAttribute('data-category', def.category);
+                    chip.innerHTML = '<span class="dga-filter-chip-label">' + def.label + ':</span> ' + val;
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', 'Remove ' + def.label + ' filter');
+                    btn.innerHTML = '&times;';
+                    btn.addEventListener('click', function () {
+                        el.value = '';
+                        document.getElementById('apply-filters').click();
+                    });
+                    chip.appendChild(btn);
+                    chipsWrap.appendChild(chip);
+                });
+            }
+
             document.getElementById('apply-filters').addEventListener('click', function () {
-                var query = document.getElementById('users-search').value.toLowerCase().trim();
+                var name = document.getElementById('users-name').value.toLowerCase().trim();
+                var email = document.getElementById('users-email').value.toLowerCase().trim();
                 var role = document.getElementById('users-role').value.toLowerCase();
                 var status = document.getElementById('users-status').value.toLowerCase();
                 var rows = Array.from(table.querySelectorAll('tbody tr'));
@@ -827,13 +961,15 @@
 
                 rows.forEach(function (tr) {
                     var nameEl = tr.querySelector('td:nth-child(2) .dga-w-medium');
-                    var name = nameEl ? nameEl.textContent.toLowerCase() : '';
-                    var email = tr.cells[2].textContent.toLowerCase();
+                    var rowName = nameEl ? nameEl.textContent.toLowerCase() : '';
+                    var rowEmail = tr.cells[2].textContent.toLowerCase();
                     var rowRole = tr.querySelector('td:nth-child(4) .badge').textContent.toLowerCase();
                     var rowStatus = tr.querySelector('td:nth-child(5) .badge').textContent.toLowerCase();
                     var cb = tr.querySelector('.js-row-select');
 
-                    var matches = name.indexOf(query) !== -1 || email.indexOf(query) !== -1;
+                    var matches = true;
+                    if (name !== '' && rowName.indexOf(name) === -1) { matches = false; }
+                    if (email !== '' && rowEmail.indexOf(email) === -1) { matches = false; }
                     if (role !== '' && rowRole !== role) { matches = false; }
                     if (status !== '' && rowStatus !== status) { matches = false; }
 
@@ -850,18 +986,28 @@
                 document.getElementById('results-count').textContent =
                     visible === 0 ? 'No users match your filters'
                         : 'Showing 1-' + visible + ' of ' + visible + ' matching users';
+
+                closeAdvancedSearch();
+                renderFilterChips();
+
+                // Sync trigger input with name filter
+                var nameVal = document.getElementById('users-name').value;
+                filterInput.value = nameVal;
             });
 
             document.getElementById('reset-filters').addEventListener('click', function () {
-                document.getElementById('users-search').value = '';
+                document.getElementById('users-name').value = '';
+                document.getElementById('users-email').value = '';
                 document.getElementById('users-role').value = '';
                 document.getElementById('users-status').value = '';
+                filterInput.value = '';
                 rowCheckboxes.forEach(function (cb) { cb.checked = false; });
                 Array.from(table.querySelectorAll('tbody tr')).forEach(function (tr) {
                     tr.style.display = '';
                 });
                 updateSelection();
                 document.getElementById('results-count').textContent = 'Showing 1-5 of 24 users';
+                renderFilterChips();
             });
 
             // Dropdown Multi-Select
