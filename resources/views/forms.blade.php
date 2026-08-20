@@ -526,23 +526,27 @@
                             <span class="dga-text-sm dga-w-semibold">Filters</span>
                         </div>
                         <div class="dga-search-panel-body">
-                            <div class="form-group" style="margin-bottom: 0;">
+                            <div class="form-group">
+                                <label class="form-label">Name</label>
                                 <input id="users-name" type="text" placeholder="Search by name...">
                             </div>
-                            <div class="form-group" style="margin-bottom: 0;">
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
                                 <input id="users-email" type="text" placeholder="Search by email...">
                             </div>
-                            <div class="form-group" style="margin-bottom: 0;">
+                            <div class="form-group">
+                                <label class="form-label">Role</label>
                                 <select id="users-role" class="filter-select">
-                                    <option value="" selected>Role</option>
+                                    <option value="" selected>All roles</option>
                                     <option>Admin</option>
                                     <option>Editor</option>
                                     <option>Viewer</option>
                                 </select>
                             </div>
-                            <div class="form-group" style="margin-bottom: 0;">
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
                                 <select id="users-status" class="filter-select">
-                                    <option value="" selected>Status</option>
+                                    <option value="" selected>All statuses</option>
                                     <option>Active</option>
                                     <option>Pending</option>
                                     <option>Suspended</option>
@@ -550,8 +554,8 @@
                             </div>
                         </div>
                         <div class="dga-search-panel-footer">
-                            <button type="button" class="btn-secondary btn-sm" id="reset-filters">Reset all</button>
-                            <button type="button" class="btn-primary btn-sm" id="apply-filters">Apply</button>
+                            <button type="button" class="dga-link-btn" id="reset-filters">Reset all</button>
+                            <button type="button" class="btn-primary btn-sm" id="apply-filters">Apply filters</button>
                         </div>
                     </div>
                 </div>
