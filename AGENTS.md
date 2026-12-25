@@ -199,6 +199,9 @@ Full 25→950 palettes are defined: `--gray-*`, `--primary-*` (green, `#1b8354` 
 
 **Never hardcode hex colors** in views. Always reference the CSS variable via inline `style="color: var(--gray-500)"` or a component class.
 
+### Page Background
+- Body background: `background-color: var(--gray-100)`
+
 ### Typography
 - `.dga-text-xl` (20px), `.dga-text-lg` (18px), `.dga-text-md` (16px), `.dga-text-sm` (14px), `.dga-text-xs`/`.dga-text-2xs` (12px)
 - `.dga-w-regular` (400), `.dga-w-medium` (500), `.dga-w-semibold` (600), `.dga-w-bold` (700)
@@ -229,7 +232,7 @@ select, textarea { /* 40px height, 1px gray-400 border, gray-500 text, radius 4p
 ```
 - Focus: `border-color: var(--primary-600)` + soft green ring
 - Disabled: gray-100 bg, gray-400 text, not-allowed cursor
-- Checkbox/radio: **20×20px**, `accent-color: var(--primary-600)`
+- Checkbox/radio: **17×17px**, `accent-color: var(--primary-600)`
 - Range slider: `accent-color: var(--primary-600)`
 - **Selects** automatically render a chevron (appearance:none + SVG background)
 
@@ -255,7 +258,7 @@ select, textarea { /* 40px height, 1px gray-400 border, gray-500 text, radius 4p
 - `.dga-alert .dga-alert-success|danger|warning|info` — colored alert boxes
 
 ### Avatars & Tabs
-- `.avatar .avatar-sm|md|lg` (28/36/48px circles) — set color via inline `style="background-color: var(--primary-600)"`
+- `.avatar .avatar-sm|md|lg` (28/24/48px circles) — set color via inline `style="background-color: var(--primary-600)"`
 - `.dga-tabs` container with `.dga-tab` children; active tab uses `.dga-tab.active` (green underline)
 
 ### Tables (CRUD data grid)
@@ -265,11 +268,45 @@ select, textarea { /* 40px height, 1px gray-400 border, gray-500 text, radius 4p
   <tbody><tr>...</tr></tbody>
 </table>
 ```
+- Header background: `background-color: var(--gray-50)`
+- Cell padding: `4px 20px` (compact rows)
 - Row hover: `background-color: var(--gray-100)`
 - Status column uses `.badge`; row actions use `.icon-btn` (and `.icon-btn-danger` for delete)
-- Toolbar pattern: search input + role/status selects + Apply/Reset buttons in a `.dga-card` body with `grid-template-columns:1fr 1fr 1fr auto`
+- Sortable columns: add `.sortable` class + `data-sort="key"` attribute + sort icon SVG
+- Sort states: `.sort-asc` / `.sort-desc` classes applied to th
 - Bulk actions bar shown/hidden via JS (`display:flex` vs `none`)
 - Footer: `.dga-card-footer` with results count + pagination `.btn-secondary btn-sm` buttons
+
+### Advanced Search Filter (Table Toolbar)
+Single search input with inline filter chips and dropdown panel:
+```html
+<div class="dga-advanced-search" id="users-filter">
+    <div class="dga-search-trigger">
+        <svg><!-- search icon --></svg>
+        <div class="dga-filter-chips" id="active-filter-chips"></div>
+        <input id="users-search" type="text" placeholder="Search or type filter...">
+    </div>
+    <div class="dga-search-panel" id="users-filter-panel" hidden>
+        <div class="dga-search-panel-header">
+            <span class="dga-text-sm dga-w-semibold">Filters</span>
+        </div>
+        <div class="dga-search-panel-body">
+            <!-- 2-column grid: inputs + selects with labels -->
+        </div>
+        <div class="dga-search-panel-footer">
+            <button class="dga-link-btn" id="reset-filters">Reset all</button>
+            <button class="btn-primary btn-sm" id="apply-filters">Apply filters</button>
+        </div>
+    </div>
+</div>
+```
+- Trigger: 38px height, flex-wrap for chips, border-radius 8px
+- Chips: inline inside trigger, colored left border per category (`data-category="name|email|role|status"`)
+- Panel: 2-column grid, 10px radius, slide-down animation, `max-width: 600px`
+- Panel body inputs: 36px height, `var(--gray-50)` background, 6px radius
+- Footer: "Reset all" as `.dga-link-btn` (text link, red on hover), "Apply filters" as `.btn-primary btn-sm`
+- Opens on input focus, closes on outside click or Escape
+- Place in `.dga-card-header` alongside title and action button
 
 ### Toggle Switches
 ```html
@@ -278,6 +315,28 @@ select, textarea { /* 40px height, 1px gray-400 border, gray-500 text, radius 4p
 
 ### File Upload
 - `.dga-upload` (dashed dropzone) + `.dga-upload-hint`; hide the raw `<input type="file" hidden>`
+
+### Navigation Bar
+- `.dga-navbar` — sticky top bar, 50px height, white bg, gray-200 bottom border
+- `.dga-nav-link` — 38px height, 6px radius, inline-flex with gap 6px
+- Hover/active: `background-color: var(--primary-600); color: #fff`
+- `.dga-nav-dropdown` — position relative, contains trigger + dropdown menu
+
+### Dropdown Menus
+```html
+<div class="dga-nav-dropdown" id="menu-id">
+    <button class="dga-nav-link">Trigger <svg class="dga-chevron">...</svg></button>
+    <div class="dga-dropdown-menu" id="menu-id-menu" hidden>
+        <a href="#" class="dga-dropdown-item">Item</a>
+    </div>
+</div>
+```
+- `.dga-dropdown-menu` — absolute, white bg, 8px radius, 4px padding, shadow
+- `.dga-dropdown-item` — flex, gap 8px, 6px radius, gray-700 text
+- Hover: `background-color: var(--gray-200); color: var(--gray-800)`
+- Active: `background-color: var(--primary-600); color: #fff`
+- Gap between items: 3px (via `.dga-dropdown-item + .dga-dropdown-item { margin-top: 3px }`)
+- JS: `setupDropdown()` shared registry — opening one closes all others
 
 ### Custom Select Components (JS-driven, in forms.blade.php)
 These are plain-HTML + vanilla-JS dropdowns (no Livewire). Each wrapper sets `position: relative`:
@@ -420,234 +479,6 @@ All containers are on the `jedra-network` Docker network.
 - `.env` uses `DB_HOST=mariadb`
 - `/etc/hosts` has entry: `172.18.0.3 mariadb db-mariadb`
 - Works both on host and inside Docker containers
-
-## Dashboard Module
-
-- Located at `Modules/Dashboard/`
-- Route: `GET /dashboard` (requires auth + verified email)
-- Livewire components: `Modules\Dashboard\Livewire\Sidebar`, `Modules\Dashboard\Livewire\Topbar`
-- Uses `nwidart/laravel-modules` v13
-- PSR-4 mapping added in root `composer.json`:
-  ```json
-  "Modules\\Dashboard\\": "Modules/Dashboard/app/"
-  ```
-- When adding new modules, add corresponding PSR-4 entry to root `composer.json` and run `composer dump-autoload` both on host and inside `php8.4` container:
-  ```bash
-  docker exec -w /var/www/html/laravel php8.4 composer dump-autoload
-  ```
-- Register Livewire components in the module's service provider `boot()` method
-- Module must be enabled in `modules_statuses.json`
-- Disable non-existent modules by removing them from `modules_statuses.json`
-
-### Creating a New Module
-```bash
-php artisan module:make ModuleName
-```
-Then:
-1. Add PSR-4 to root `composer.json`: `"Modules\\ModuleName\\": "Modules/ModuleName/app/"`
-2. Run `composer dump-autoload` on host and in `php8.4` container
-3. Enable in `modules_statuses.json` if not auto-enabled
-4. Register Livewire components in the module's service provider
-
-## Directadmin Module
-
-- Located at `Modules/Directadmin/`
-- Provides DirectAdmin API integration for server management
-- Service class: `Modules\Directadmin\Services\DirectAdminService`
-- Registered as singleton via the module's service provider
-- Config: `config('directadmin.*')` from `Modules/Directadmin/config/config.php`
-- `.env` variables: `DIRECTADMIN_HOST`, `DIRECTADMIN_PORT`, `DIRECTADMIN_USERNAME`, `DIRECTADMIN_PASSWORD`, `DIRECTADMIN_USE_SSL`, `DIRECTADMIN_TIMEOUT`
-- Current server: `server-178-105-111-192.da.direct:2222` (admin user)
-
-### DirectAdmin API Methods
-| Method | API Endpoint | Purpose |
-|--------|-------------|---------|
-| `testConnection()` | CMD_API_ADMIN_STATS | Verify connectivity |
-| `listUsers()` | CMD_API_SHOW_ALL_USERS | List all users |
-| `listDomains()` | CMD_API_SHOW_DOMAINS | List all domains |
-| `createUser()` | CMD_API_ACCOUNT_USER | Create hosting account |
-| `suspendUser()` / `unsuspendUser()` | CMD_API_SELECT_USERS | Suspend/unsuspend |
-| `deleteUser()` | CMD_API_SELECT_USERS | Delete user |
-| `modifyUser()` | CMD_API_MODIFY_USER | Modify user config |
-| `getUserUsage()` / `getUserConfig()` | CMD_API_SHOW_USER_USAGE/USER_CONFIG | Get user details |
-| `createDomain()` | CMD_API_DOMAIN | Create domain |
-| `listPackages()` / `createPackage()` | CMD_API_PACKAGES_USER | User package management |
-| `listResellers()` | CMD_API_SHOW_RESELLERS | List resellers |
-| `getServerStats()` | CMD_API_ADMIN_STATS | Server statistics |
-| `listEmailAccounts()` / `createEmailAccount()` / `deleteEmailAccount()` | CMD_API_POP | Email management |
-| `listFtpAccounts()` / `createFtpAccount()` | CMD_API_FTP | FTP management |
-| `listDatabases()` / `createDatabase()` | CMD_API_DATABASES | Database management |
-| `listDnsRecords()` / `addDnsRecord()` / `deleteDnsRecord()` | CMD_API_DNS_CONTROL | DNS management |
-| `setSsl()` / `getSsl()` | CMD_API_SSL | SSL certificate management |
-
-### Usage
-```php
-// Via DI
-public function __construct(private DirectAdminService $da) { }
-
-// Via app() helper
-app(DirectAdminService::class)->createUser([...]);
-```
-
-## Active Technologies
-- PHP 8.4+ + Laravel 13.x, Livewire 4.x, Filament 5.x (002-filament-replace-flux)
-- MariaDB 10.11 (database: `laravel`, host: `db-mariadb`), User model already exists (001-user-list)
-- PHP 8.4+ + `nwidart/laravel-modules`, Livewire 4.x, Tailwind CSS 4.x (003-dashboard-module)
-- N/A (UI-only build with dummy data) (003-dashboard-module)
-- PHP 8.4+ + `nwidart/laravel-modules`, Livewire 4.x, Tailwind CSS 4.x, Alpine.js (003-dashboard-module)
-- PHP 8.4+ + `nwidart/laravel-modules`, Livewire 4.x, Tailwind CSS 4.x, Alpine.js, PHP IMAP extension (004-email-center-module)
-- SQLite (email accounts table, cached email messages table, attachments storage) (004-email-center-module)
-- PHP 8.4+ + Laravel 13.x, Livewire 4.x, nwidart/laravel-modules ^13.0, PHP IMAP extension, Quill.js (npm, already installed), TailwindCSS 4.x (005-professional-email-center)
-- SQLite (database via Eloquent), local filesystem `storage/app/email-attachments/` (attachment files) (005-professional-email-center)
-- PHP 8.4+ + Laravel 13.x, Livewire 4.x, Filament 5.x, nwidart/laravel-modules, Spatie Permissions, webklex/php-imap, HTMLPurifier (007-email-center-enhancement)
-- PostgreSQL (full-text search via tsvector/tsquery + GIN indexes), Redis (cache/sessions/queues) (007-email-center-enhancement)
-
-## Recent Changes
-- 002-filament-replace-flux: Replaced FluxUI with Filament v5, rebuilt all views with Tailwind + Alpine
-- 001-user-list: Added PHP 8.4+ + Laravel 13.2.0, Livewire 4.2.3, FluxUI Free 2.13.2
-- 005-knowledge-base: Migrated KB from static Blade arrays to database-driven with Eloquent models, Filament admin CRUD, public article/category routes, and JSON-based Arabic/English translations
-- 003-dashboard-module: Created Dashboard module (Modules/Dashboard) with Sidebar/Topbar Livewire components, dashboard route, and module infrastructure
-- 001-directadmin-module: Created Directadmin module (Modules/Directadmin) with DirectAdmin API service, config, and singleton registration
-
-===
-
-## Multilingual Content Pattern (JSON in Single Column)
-
-All translatable content is stored as JSON in a single database column instead of separate `_ar`/`_en` columns.
-
-### Migration
-```php
-// Store as JSON in same column: {"en": "English text", "ar": "Arabic text"}
-// Existing data converted via:
-DB::statement("UPDATE table SET column = JSON_OBJECT('en', column, 'ar', COALESCE(column_ar, column))");
-// Then drop the *_ar column
-```
-
-### Model Setup
-```php
-// Cast as array + custom accessor for auto-translation
-protected $casts = [
-    'name' => 'array',  // stored as {"en":"...", "ar":"..."}
-];
-
-public function getNameAttribute($value): string
-{
-    if (is_string($value)) $value = json_decode($value, true);
-    if (is_array($value)) return $value[app()->getLocale()] ?? $value['en'] ?? '';
-    return (string) $value;
-}
-```
-- **Views**: Use `$model->name` directly — accessor returns correct language automatically
-- **No need** for `$locale === 'ar' ? $model->name_ar : $model->name` checks in Blade
-
-### Filament Admin Forms (Bilingual Input)
-```php
-// Form: separate EN/AR fields (no afterStateHydrated/dehydrateStateUsing on the fields)
-TextInput::make('title_en')
-    ->label('Title (English)')
-    ->required()
-    ->maxLength(255),
-
-TextInput::make('title_ar')
-    ->label('عنوان (Arabic)')
-    ->maxLength(255),
-
-// Edit page: fills form fields from raw JSON (bypasses model accessors)
-protected function mutateFormDataBeforeFill(array $data): array
-{
-    $record = $this->getRecord();
-    $raw = $record->getRawOriginal();
-    $json = json_decode($raw['title'] ?? '{}', true);
-    $data['title_en'] = $json['en'] ?? '';
-    $data['title_ar'] = $json['ar'] ?? '';
-    return $data;
-}
-
-// Edit/Create page: merges EN/AR fields into JSON before save
-protected function mutateFormDataBeforeSave(array $data): array
-{
-    $data['title'] = json_encode(['en' => $data['title_en'] ?? '', 'ar' => $data['title_ar'] ?? '']);
-    unset($data['title_en'], $data['title_ar']);
-    return $data;
-}
-```
-
-**Critical**: Use `$this->getRecord()->getRawOriginal()` in `mutateFormDataBeforeFill` to read the raw JSON from DB. Do NOT use `afterStateHydrated`/`dehydrateStateUsing` on form fields — it causes RichEditor/Tiptap parsing errors when the model casts the field as `array`.
-- For RichEditor fields, always add `->default('')` to prevent null parsing
-
-### Locale Setup
-- Middleware `App\Http\Middleware\SetLocale` — reads `session('locale', 'en')`, calls `app()->setLocale()` + `view()->share('locale', $locale)`
-- Registered in `bootstrap/app.php`: `$middleware->web(append: [SetLocale::class])`
-- Route: `Route::get('/lang/{locale}', ...)` → stores in session
-- Language switcher in topbar: العربية | English links
-
-===
-
-## Knowledge Base Module
-
-The Knowledge Base was migrated from static PHP arrays in Blade views to a fully database-driven system with bilingual JSON support.
-
-### Database Tables
-```
-kb_categories: id, name (JSON {"en":"...", "ar":"..."}), slug (unique), icon, color, bg, text_color, badge_color, sort_order, is_active, timestamps
-kb_articles:   id, category_id (FK → kb_categories), title (JSON), slug (unique), description (JSON), content (HTML JSON), icon, sort_order, views, is_published, timestamps
-```
-
-### Models
-- `App\Models\KbCategory` — `hasMany(KbArticle::class)`, scope `active()`, method `publishedArticles()`, `name` accessor returns translation from JSON
-- `App\Models\KbArticle` — `belongsTo(KbCategory::class)`, scope `published()`, route key name: `slug`, `title`/`description`/`content` accessors return translation from JSON
-
-### Routes (web.php)
-```php
-Route::view('/knowledge-base', 'knowledgebase')->name('knowledgebase');
-Route::get('/knowledge-base/{category:slug}', fn (KbCategory $c) => view('knowledge-base.category', ['category' => $c]))->name('knowledgebase.category');
-Route::get('/knowledge-base/{category:slug}/{article:slug}', fn (KbCategory $c, KbArticle $a) => view('knowledge-base.article', ['article' => $a]))->name('knowledgebase.article');
-```
-
-### Views
-- `resources/views/knowledgebase.blade.php` — Main KB page, queries DB for categories and articles
-- `resources/views/knowledge-base/category.blade.php` — Category listing all articles
-- `resources/views/knowledge-base/article.blade.php` — Single article with breadcrumbs, content, sidebar
-
-### Filament Admin CRUD
-- `App\Filament\Resources\KbCategories\KbCategoryResource` — Navigation group: "Knowledge Base"
-- `App\Filament\Resources\KbArticles\KbArticleResource` — Navigation group: "Knowledge Base"
-- Uses `Filament\Forms\Components\*` for inputs, `Filament\Schemas\Components\Section` for layout
-- Article form includes RichEditor for HTML content
-
-### Seeder
-- `database/seeders/KbSeeder.php` — Seeds 6 categories + 58 articles with full HTML content
-- Run: `php artisan db:seed --class=KbSeeder`
-
-### Pattern for DB-driven content pages
-When converting static content to database-driven:
-1. Create migration with `php artisan make:migration`
-2. Create Eloquent model with `php artisan make:model` (add `$fillable`, relationships, scopes)
-3. Create seeder with `php artisan make:seeder`
-4. Replace static Blade arrays with Eloquent queries
-5. Add routes with route model binding (`{model:slug}`)
-6. Create Filament resources for admin CRUD: `php artisan make:filament-resource ModelName`
-
-## Contact Messages Module
-
-- **Table**: `contact_messages` (first_name, last_name, email, phone, company, subject, message, is_read)
-- **Model**: `App\Models\ContactMessage` — fillable + casts
-- **Route**: `POST /contact` validates input and stores message in database
-- **Admin**: `App\Filament\Resources\ContactMessages\ContactMessageResource` under "Contact" group
-  - Read-only view, filterable by read/unread, subject, bulk delete
-  - Uses `ViewAction` instead of `EditAction` to prevent modifications
-
-## Site Settings Module
-
-- **Table**: `site_settings` (key unique, value JSON, type, group, sort_order)
-- **Model**: `App\Models\SiteSetting` — `array` cast on `value`, static `get(key, locale)` helper
-- **Seeder**: `SiteSettingSeeder` — seeds contact info, office addresses, support stats (bilingual JSON)
-- **Views**: Use `\App\Models\SiteSetting::get('key')` to display dynamic content
-- **Admin**: `App\Filament\Resources\SiteSettings\SiteSettingResource` under "Settings" group
-  - Edit key-value pairs with bilingual `value.en` / `value.ar` fields
-  - Filterable by group (Contact, Offices, Stats, General) and type (Text, RichText)
-
-===
 
 <laravel-boost-guidelines>
 === foundation rules ===
